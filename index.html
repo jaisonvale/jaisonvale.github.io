@@ -1,13 +1,177 @@
-<html lang="pt-BR"><head>
+<!doctype html>
+<html lang="pt-BR">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jaison Vale</title>
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Portfólio de Jaison Vale, desenvolvedor de software. Conheça projetos de aplicativos, desenvolvimento web e tecnologia.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jaison Vale | Desenvolvedor de software">
+  <meta property="og:description" content="Conheça meus projetos de software, aplicativos e desenvolvimento web.">
+  <title>Jaison Vale | Desenvolvedor de software</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101827'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='27' fill='%235eead4'%3EJV%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:dark;--bg:#0c1220;--surface:#131d2e;--line:#29384d;--text:#f1f5f9;--muted:#aab9ce;--accent:#5eead4;--width:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:4px}
+    .wrap{width:min(var(--width),calc(100% - 48px));margin-inline:auto}
+    .skip{position:absolute;top:-100px;left:16px;background:var(--accent);color:var(--bg);padding:10px 16px;z-index:10}
+    .skip:focus{top:8px}
+    header{position:sticky;top:0;z-index:5;background:rgba(12,18,32,.96);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em;white-space:nowrap}
+    .brand-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #3a726e;border-radius:11px;color:var(--accent);background:#142b31;font-size:14px;letter-spacing:-.04em}
+    .nav-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    .nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+    .nav-links a:hover,.text-link:hover{color:var(--accent)}
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 85% 20%,#153b43 0%,transparent 53%),radial-gradient(ellipse at 0% 100%,#162744 0%,transparent 55%)}
+    .hero-inner{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;min-height:550px;padding-block:84px}
+    .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.17em;font-weight:750;color:var(--accent);margin:0 0 14px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(48px,7vw,86px);line-height:1.03;letter-spacing:-.065em;margin-bottom:24px}
+    h1 span{display:block;color:var(--accent)}
+    .lead{font-size:clamp(17px,2vw,21px);max-width:580px;color:var(--muted);margin-bottom:30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:9px;border:1px solid var(--line);font-size:14px;font-weight:750;transition:background .2s,border-color .2s,transform .2s}
+    .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .btn.primary{background:var(--accent);color:#0d2529;border-color:var(--accent)}
+    .btn.primary:hover{background:#99f6e4}
+    .btn.secondary{background:#162131;color:var(--text)}
+    .code-panel{border:1px solid #34465a;border-radius:18px;overflow:hidden;background:#101928;box-shadow:0 24px 80px #0005;min-width:0}
+    .panel-top{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding:14px 18px;background:#172234}
+    .dot{width:10px;height:10px;border-radius:50%;background:#64748b}
+    .dot:first-child{background:#f38d8d}.dot:nth-child(2){background:#f5cf76}.dot:nth-child(3){background:var(--accent)}
+    .filename{margin-left:auto;color:var(--muted);font:12px ui-monospace,monospace}
+    pre{font:clamp(12px,1.45vw,15px)/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;padding:27px 23px;white-space:pre-wrap;overflow-wrap:anywhere;color:#dbeafe}
+    .kw{color:#c4b5fd}.str{color:#86efac}.prop{color:#7dd3fc}
+    section.content{padding-block:78px}
+    .section-head{max-width:660px;margin-bottom:30px}
+    h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-.045em;margin-bottom:12px}
+    .section-head p:not(.eyebrow),.muted{color:var(--muted)}
+    .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .project{display:flex;flex-direction:column;min-width:0;padding:26px;border:1px solid var(--line);background:var(--surface);border-radius:15px;transition:border-color .2s,transform .2s}
+    .project:hover{border-color:#4d8b88;transform:translateY(-3px)}
+    .project-icon{display:grid;place-items:center;width:47px;height:47px;border-radius:12px;background:#1b353e;color:var(--accent);margin-bottom:22px}
+    .project-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .tag{font-size:11px;letter-spacing:.09em;font-weight:750;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+    h3{font-size:23px;letter-spacing:-.03em;line-height:1.25;margin-bottom:10px}
+    .project p:not(.tag){color:var(--muted);font-size:15px;flex:1;margin-bottom:24px}
+    .text-link{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:14px;font-weight:700;align-self:flex-start}
+    .text-link:hover{text-decoration:underline}
+    .about{border-block:1px solid var(--line);background:#101a2a}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    .about-grid p{color:var(--muted);max-width:560px}
+    .topics{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+    .topics li{background:#152237;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:#dce6f4}
+    .contact{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+    .contact p{color:var(--muted);margin:0}
+    footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .footer-inner a:hover{color:var(--accent)}
+    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:34px;padding-block:64px;min-height:auto}.code-panel{max-width:560px}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{grid-template-columns:1fr;gap:18px}}
+    @media(max-width:540px){.wrap{width:calc(100% - 32px)}nav{flex-wrap:wrap;gap:8px;padding-block:12px}.nav-links{gap:18px}.nav-links a{font-size:13px}.hero-inner{padding-block:46px}.projects{grid-template-columns:1fr}section.content{padding-block:52px}.project{padding:22px}.btn{padding-inline:15px}pre{padding:20px 16px}html{scroll-padding-top:128px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Jaison Vale</h1>
-    <p>Página oficial do desenvolvedor.</p>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header>
+    <nav class="wrap" aria-label="Navegação principal">
+      <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">JV</span> Jaison Vale</a>
+      <div class="nav-links">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="https://github.com/jaisonvale">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Desenvolvimento de software</p>
+          <h1 id="hero-title">Jaison <span>Vale.</span></h1>
+          <p class="lead">Transformando ideias em soluções digitais. Explore meus projetos de tecnologia, aplicativos e desenvolvimento web.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projetos">Conhecer projetos <span aria-hidden="true">↓</span></a>
+            <a class="btn secondary" href="https://github.com/jaisonvale">Meu GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="code-panel" aria-hidden="true">
+          <div class="panel-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="filename">developer.js</span></div>
+          <pre><code><span class="kw">const</span> developer = {
+  <span class="prop">name</span>: <span class="str">"Jaison Vale"</span>,
+  <span class="prop">focus</span>: [
+    <span class="str">"Software"</span>,
+    <span class="str">"Mobile"</span>,
+    <span class="str">"Web"</span>
+  ],
+  <span class="prop">mission</span>: <span class="str">"Criar soluções"</span>
+};</code></pre>
+        </div>
+      </div>
+    </section>
+    <section class="content wrap" id="projetos" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="eyebrow">Portfólio</p>
+        <h2 id="projects-title">Projetos em destaque</h2>
+        <p>Conheça alguns dos meus projetos públicos e explore seus repositórios.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15"/></svg></div>
+          <p class="tag">Leitura digital · IA</p>
+          <h3>Epubia</h3>
+          <p>Aplicativo de leitura de livros digitais com recursos de inteligência artificial para auxiliar na compreensão do conteúdo.</p>
+          <a class="text-link" href="https://github.com/jaisonvale/epubia" aria-label="Ver repositório do Epubia">Ver projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></div>
+          <p class="tag">Educação · Estudos</p>
+          <h3>Infocon</h3>
+          <p>Projeto voltado ao estudo e à preparação para concursos públicos.</p>
+          <a class="text-link" href="https://github.com/jaisonvale/infocon" aria-label="Ver repositório do Infocon">Ver projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 17h10l-2-4V8l3-3-3-2-5 4-4 5 4 1-3 4Z"/></svg></div>
+          <p class="tag">Programação · Jogos</p>
+          <h3>Xadrez</h3>
+          <p>Projeto de implementação de um jogo de xadrez, explorando lógica de programação e desenvolvimento de interfaces.</p>
+          <a class="text-link" href="https://github.com/jaisonvale/xadrez" aria-label="Ver repositório do Xadrez">Ver projeto <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <div style="margin-top:28px"><a class="btn secondary" href="https://github.com/jaisonvale?tab=repositories">Todos os repositórios <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="content about" id="sobre" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">Sobre mim</p>
+          <h2 id="about-title">Tecnologia aplicada a ideias.</h2>
+          <p>Sou Jaison Vale, desenvolvedor de software. Meu portfólio reúne projetos de aplicativos, sistemas e soluções digitais, com interesse em aprendizado contínuo e inovação.</p>
+        </div>
+        <div>
+          <h3>Áreas de interesse</h3>
+          <ul class="topics"><li>Desenvolvimento mobile</li><li>Desenvolvimento web</li><li>Java</li><li>Inteligência artificial</li><li>Bancos de dados</li><li>Tecnologia educacional</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="content wrap contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Conecte-se</p>
+        <h2 id="contact-title">Vamos explorar novas ideias?</h2>
+        <p>Acompanhe meus projetos e atividades pelo GitHub.</p>
+      </div>
+      <a class="btn primary" href="https://github.com/jaisonvale">Acessar meu perfil <span aria-hidden="true">↗</span></a>
+    </section>
   </main>
-
-
-</body></html>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© Jaison Vale · Portfólio do desenvolvedor</span>
+      <a href="#inicio">Voltar ao início ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
