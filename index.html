@@ -1,254 +1,149 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Jaison Vale, desenvolvedor Full Stack em Esperantina, Piauí. Conheça meus projetos, habilidades em programação e formação em Ciência da Computação.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Jaison Vale | Desenvolvedor Full Stack">
-  <meta property="og:description" content="Conheça meus projetos de software, aplicativos e desenvolvimento web.">
-  <title>Jaison Vale | Desenvolvedor Full Stack</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101827'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='27' fill='%235eead4'%3EJV%3C/text%3E%3C/svg%3E">
-  <style>
-    :root{color-scheme:dark;--bg:#0c1220;--surface:#131d2e;--line:#29384d;--text:#f1f5f9;--muted:#aab9ce;--accent:#5eead4;--width:1120px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:100px}
-    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:4px}
-    .wrap{width:min(var(--width),calc(100% - 48px));margin-inline:auto}
-    .skip{position:absolute;top:-100px;left:16px;background:var(--accent);color:var(--bg);padding:10px 16px;z-index:10}
-    .skip:focus{top:8px}
-    header{position:sticky;top:0;z-index:5;background:rgba(12,18,32,.96);border-bottom:1px solid var(--line)}
-    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:inline-flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em;white-space:nowrap}
-    .brand-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #3a726e;border-radius:11px;color:var(--accent);background:#142b31;font-size:14px;letter-spacing:-.04em}
-    .nav-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-    .nav-links a{color:var(--muted);font-size:14px;font-weight:600}
-    .nav-links a:hover,.text-link:hover{color:var(--accent)}
-    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 85% 20%,#153b43 0%,transparent 53%),radial-gradient(ellipse at 0% 100%,#162744 0%,transparent 55%)}
-    .hero-inner{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;min-height:550px;padding-block:84px}
-    .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.17em;font-weight:750;color:var(--accent);margin:0 0 14px}
-    h1,h2,h3,p{margin-top:0}
-    h1{font-size:clamp(48px,7vw,86px);line-height:1.03;letter-spacing:-.065em;margin-bottom:24px}
-    h1 span{display:block;color:var(--accent)}
-    .lead{font-size:clamp(17px,2vw,21px);max-width:580px;color:var(--muted);margin-bottom:30px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:9px;border:1px solid var(--line);font-size:14px;font-weight:750;transition:background .2s,border-color .2s,transform .2s}
-    .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-    .btn.primary{background:var(--accent);color:#0d2529;border-color:var(--accent)}
-    .btn.primary:hover{background:#99f6e4}
-    .btn.secondary{background:#162131;color:var(--text)}
-    .code-panel{border:1px solid #34465a;border-radius:18px;overflow:hidden;background:#101928;box-shadow:0 24px 80px #0005;min-width:0}
-    .panel-top{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding:14px 18px;background:#172234}
-    .dot{width:10px;height:10px;border-radius:50%;background:#64748b}
-    .dot:first-child{background:#f38d8d}.dot:nth-child(2){background:#f5cf76}.dot:nth-child(3){background:var(--accent)}
-    .filename{margin-left:auto;color:var(--muted);font:12px ui-monospace,monospace}
-    pre{font:clamp(12px,1.45vw,15px)/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;padding:27px 23px;white-space:pre-wrap;overflow-wrap:anywhere;color:#dbeafe}
-    .kw{color:#c4b5fd}.str{color:#86efac}.prop{color:#7dd3fc}
-    section.content{padding-block:78px}
-    .section-head{max-width:660px;margin-bottom:30px}
-    h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-.045em;margin-bottom:12px}
-    .section-head p:not(.eyebrow),.muted{color:var(--muted)}
-    .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .project{display:flex;flex-direction:column;min-width:0;padding:26px;border:1px solid var(--line);background:var(--surface);border-radius:15px;transition:border-color .2s,transform .2s}
-    .project:hover{border-color:#4d8b88;transform:translateY(-3px)}
-    .project-icon{display:grid;place-items:center;width:47px;height:47px;border-radius:12px;background:#1b353e;color:var(--accent);margin-bottom:22px}
-    .project-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    .tag{font-size:11px;letter-spacing:.09em;font-weight:750;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
-    h3{font-size:23px;letter-spacing:-.03em;line-height:1.25;margin-bottom:10px}
-    .project p:not(.tag){color:var(--muted);font-size:15px;flex:1;margin-bottom:24px}
-    .text-link{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:14px;font-weight:700;align-self:flex-start}
-    .text-link:hover{text-decoration:underline}
-    .about{border-block:1px solid var(--line);background:#101a2a}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-    .about-grid p{color:var(--muted);max-width:560px}
-    .topics{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-    .topics li{background:#152237;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:#dce6f4}
-    .contact{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
-    .contact p{color:var(--muted);margin:0}
-    footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:13px}
-    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-    .footer-inner a:hover{color:var(--accent)}
-    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:34px;padding-block:64px;min-height:auto}.code-panel{max-width:560px}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{grid-template-columns:1fr;gap:18px}}
-    @media(max-width:540px){.wrap{width:calc(100% - 32px)}nav{flex-wrap:wrap;gap:8px;padding-block:12px}.nav-links{gap:18px}.nav-links a{font-size:13px}.hero-inner{padding-block:46px}.projects{grid-template-columns:1fr}section.content{padding-block:52px}.project{padding:22px}.btn{padding-inline:15px}pre{padding:20px 16px}html{scroll-padding-top:128px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-    /* Integração do perfil e da identidade visual do repositório meusite */
-    .hero-inner{position:relative;z-index:1;grid-template-columns:1.35fr .85fr}
-    .hero{background:radial-gradient(ellipse at 85% 20%,#153b43 0%,transparent 58%),#0c1220}
-    #matrixRain{position:absolute;inset:0;width:100%;height:100%;opacity:.24;pointer-events:none;z-index:0}
-    .hero-copy{min-width:0}
-    .profile-location{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin:-10px 0 24px}
-    .profile-location svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.7}
-    .profile-side{display:grid;justify-items:center;gap:20px;min-width:0}
-    .profile-photo{width:clamp(145px,18vw,210px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--accent);box-shadow:0 0 0 8px #5eead418,0 16px 48px #0006;background:#162131}
-    .profile-side .code-panel{width:100%;background:#101928ed}
-    .profile-side pre{padding:18px 22px;line-height:1.65}
-    .matrix-control{display:flex;justify-content:flex-end;position:relative;z-index:2;padding-bottom:14px}
-    .matrix-toggle{background:#132233;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer}
-    .matrix-toggle:hover{color:var(--accent);border-color:var(--accent)}
-    .matrix-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-    .skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
-    .skill-grid li{display:flex;align-items:center;gap:12px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:17px 14px;font-weight:650;font-size:14px}
-    .skill-symbol{display:grid;place-items:center;flex:none;width:38px;height:38px;background:#1b353e;color:var(--accent);border-radius:8px;font:700 12px ui-monospace,monospace}
-    .education-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .education-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:26px}
-    .education-card h3{font-size:20px;line-height:1.35;margin:10px 0}
-    .education-card p{margin-bottom:0;color:var(--muted)}
-    .education-period{display:block;color:var(--accent);font-size:13px;font-weight:700}
-    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:32px}.profile-side{justify-items:start;max-width:560px}.skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:540px){.hero-copy{order:1}.profile-side{justify-items:center}.profile-side .code-panel{display:none}.profile-photo{width:145px}.hero-inner{gap:26px}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.skill-grid li{padding:12px 10px;gap:8px}.skill-symbol{width:32px;height:32px}.education-grid{grid-template-columns:1fr}.nav-links{gap:12px}}
-    @media(prefers-reduced-motion:reduce){#matrixRain{display:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="Portfólio de Jaison Vale, desenvolvedor Full Stack em Esperantina, Piauí. Projetos, repositórios públicos, habilidades e formação.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jaison Vale | Desenvolvedor Full Stack">
+<meta property="og:description" content="Conheça meus projetos, habilidades e formação em Ciência da Computação.">
+<title>Jaison Vale (jaisonvale) · Portfólio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321262d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='27' fill='%23f0f6fc'%3EJV%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--header:#010409;--panel:#161b22;--border:#30363d;--text:#e6edf3;--muted:#9da7b3;--link:#58a6ff;--green:#3fb950;--accent:#f78166}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--link);outline-offset:3px}svg{width:16px;height:16px;flex:none;vertical-align:middle}h1,h2,h3,p{margin-top:0}h2{font-size:20px;font-weight:600}h3{font-size:16px;font-weight:600}
+[hidden]{display:none!important}.skip{position:absolute;top:-100px;left:12px;padding:10px;background:var(--panel);z-index:20}.skip:focus{top:8px}
+.topbar{background:var(--header);border-bottom:1px solid var(--border);padding:15px 28px;display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:600;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#21262d;border:1px solid var(--border);font-size:12px}.top-divider{color:var(--muted)}.topbar-right{margin-left:auto;display:flex;gap:12px;align-items:center}.topbar-right a{color:var(--muted);display:flex;gap:7px;align-items:center}
+.top-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
+.tabs-bar{background:var(--header);border-bottom:1px solid var(--border)}
+.tabs{max-width:1280px;margin:0 auto;display:flex;gap:3px;padding:0 32px;overflow-x:auto;scrollbar-width:thin}
+.tab{white-space:nowrap;display:flex;gap:8px;align-items:center;padding:13px 15px 12px;border-bottom:2px solid transparent;color:var(--text);min-height:48px}.tab svg{color:var(--muted)}.tab:hover{background:#ffffff0b;text-decoration:none}.tab.active{border-bottom-color:var(--accent);font-weight:600}.counter{background:#6e768166;border-radius:20px;font-size:12px;padding:0 7px}
+.layout{max-width:1280px;margin:auto;padding:28px 32px 64px;display:grid;grid-template-columns:minmax(220px,296px) minmax(0,1fr);gap:32px}
+.profile-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--border);border-radius:50%;background:var(--panel)}
+.profile-name{font-size:26px;line-height:1.25;margin:17px 0 0;font-weight:600;letter-spacing:-.5px}.username{font-size:20px;color:var(--muted);font-weight:300;margin-bottom:17px}.bio{font-size:16px;margin-bottom:16px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:6px 14px;color:var(--text);background:#21262d;border:1px solid #363b42;border-radius:6px;min-height:34px;font-weight:600;font-size:14px}.btn:hover{background:#30363d;text-decoration:none;border-color:#8b949e}.btn.block{width:100%}
+.profile-detail{display:flex;align-items:center;gap:9px;margin:10px 0;overflow-wrap:anywhere}.profile-detail svg{color:var(--muted)}.profile-detail a{color:var(--text)}.details{margin-top:20px}.side-section{margin-top:24px;padding-top:19px;border-top:1px solid var(--border)}.side-section h2{font-size:16px;margin-bottom:10px}.topics{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}.topics li{color:var(--link);background:#388bfd19;border-radius:20px;padding:3px 10px;font-size:12px}
+.content{min-width:0}.view{margin-bottom:28px}.readme{border:1px solid var(--border);border-radius:6px;overflow:hidden;position:relative}.readme-header{padding:13px 20px;font-size:12px;display:flex;gap:8px;align-items:center;position:relative;z-index:1;border-bottom:1px solid var(--border);background:var(--panel)}.readme-header .muted{margin-left:auto}.readme-body{padding:26px 30px;position:relative;z-index:1}.readme-body h2{font-size:27px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:15px}.readme-body h3{font-size:20px;margin:25px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}.readme-body p{font-size:15px;line-height:1.7;margin-bottom:14px}.readme-body p:last-child{margin-bottom:0}.muted{color:var(--muted)}
+#matrixRain{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 10px}.section-head h2{font-size:16px;margin:0}.section-head a{font-size:12px;color:var(--muted)}.section-head a:hover{color:var(--link)}
+.repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.repo-card{border:1px solid var(--border);border-radius:6px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px}.repo-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.repo-symbol{color:var(--muted);display:flex}.repo-title h3{font-size:14px;margin:0;overflow-wrap:anywhere}.public{font-size:11px;color:var(--muted);padding:0 7px;border:1px solid var(--border);border-radius:20px;white-space:nowrap}.repo-card p{color:var(--muted);font-size:13px;margin:0;line-height:1.55;flex:1}.repo-meta{font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center;margin-top:4px}.language-dot{width:10px;height:10px;border-radius:50%;background:#3fb950;display:inline-block}
+.listed{border:0;border-top:1px solid var(--border);border-radius:0;padding:20px 0}.listed .repo-title h3{font-size:20px}.listed p{font-size:14px}.filter-wrap{display:flex;gap:10px;align-items:center;margin:0 0 18px}.filter-box{display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--border);border-radius:6px;min-width:0;flex:1;padding:5px 12px;color:var(--muted)}.filter-box:focus-within{border-color:var(--link)}.filter-box input{width:100%;min-width:0;color:var(--text);background:none;border:0;outline:0;padding:3px 0}.filter-box input:focus-visible{outline:0}
+.skills{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}.skills li{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:6px 12px;line-height:1.4;font-size:13px}
+.education{position:relative;margin:12px 0 4px;padding-left:24px;border-left:2px solid var(--border)}.education-item{position:relative;padding:7px 0 23px}.education-item:last-child{padding-bottom:7px}.education-item:before{content:"";position:absolute;left:-30px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--muted)}.education-item h3{margin:3px 0 4px}.education-item p{margin:0;color:var(--muted)}.period{color:var(--muted);font-size:12px}
+.footer{max-width:1280px;margin:auto;padding:24px 32px;border-top:1px solid var(--border);display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px}.footer a{color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:24px;padding-inline:24px}.tabs{padding-inline:24px}.readme-body{padding:20px}.repo-grid{gap:10px}}
+@media(max-width:700px){.topbar{padding:12px 16px}.topbar-right a{font-size:12px}.tabs{padding-inline:12px}.tab{padding:11px 12px}.layout{display:block;padding:20px 16px 42px}.sidebar{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}.profile-heading{display:flex;align-items:center;gap:16px;margin-bottom:16px}.profile-photo{width:82px;flex:none}.profile-name{margin:0;font-size:23px}.username{font-size:18px;margin:0}.bio{font-size:14px}.side-section{display:none}.details{margin-top:13px}.repo-grid{grid-template-columns:1fr}.readme-body{padding:20px 16px}.readme-body h2{font-size:23px}.footer{padding:20px 16px}.readme-header{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){#matrixRain{display:none}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header>
-    <nav class="wrap" aria-label="Navegação principal">
-      <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">JV</span> Jaison Vale</a>
-      <div class="nav-links">
-        <a href="#projetos">Projetos</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#formacao">Formação</a>
-        <a href="https://github.com/jaisonvale">GitHub</a>
-      </div>
-    </nav>
-  </header>
-  <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <canvas id="matrixRain" aria-hidden="true"></canvas>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Desenvolvedor Full Stack</p>
-          <h1 id="hero-title">Jaison <span>Vale.</span></h1>
-          <p class="lead">Desenvolvimento web, aplicativos e soluções digitais. Apaixonado por criar soluções inovadoras e compartilhar conhecimento.</p>
-          <p class="profile-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Esperantina, Piauí · Brasil</p>
-          <div class="actions">
-            <a class="btn primary" href="#projetos">Conhecer projetos <span aria-hidden="true">↓</span></a>
-            <a class="btn secondary" href="https://github.com/jaisonvale">Meu GitHub <span aria-hidden="true">↗</span></a>
-          </div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <a class="brand" href="#visao-geral"><span class="brand-mark" aria-hidden="true">JV</span><span>jaisonvale</span></a>
+  <span class="top-divider" aria-hidden="true">/</span><span class="muted">Portfólio</span>
+  <div class="topbar-right"><a href="https://github.com/jaisonvale">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5m0-5-7 7m5 0v4H3V4h4"/></svg></a><img class="top-avatar" src="profile.jpg" alt="" width="30" height="30"></div>
+</header>
+<div class="tabs-bar">
+  <nav class="tabs" aria-label="Seções do portfólio">
+    <a class="tab active" href="#visao-geral" aria-current="page"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5A5 5 0 0 1 8 4.7a5 5 0 0 1 6.5-1.2v9A5 5 0 0 0 8 13.7a5 5 0 0 0-6.5-1.2ZM8 4.7v9"/></svg> Visão geral</a>
+    <a class="tab" href="#repositorios"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg> Repositórios <span class="counter" aria-label="10 repositórios listados">10</span></a>
+    <a class="tab" href="#habilidades"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m5 4-4 4 4 4m6-8 4 4-4 4M9 2 7 14"/></svg> Habilidades</a>
+    <a class="tab" href="#formacao"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m1 6 7-4 7 4-7 4-7-4Zm3 2v4c2 2 6 2 8 0V8m3-2v5"/></svg> Formação</a>
+  </nav>
+</div>
+<div class="layout">
+  <aside class="sidebar" aria-label="Perfil">
+    <div class="profile-heading">
+      <img class="profile-photo" src="profile.jpg" alt="Foto de perfil de Jaison Vale" width="296" height="296" fetchpriority="high">
+      <div><h1 class="profile-name">Jaison Vale</h1><p class="username">jaisonvale</p></div>
+    </div>
+    <p class="bio">Desenvolvedor Full Stack. Tecnologia, programação e aprendizado contínuo.</p>
+    <a class="btn block" href="https://github.com/jaisonvale">Ver perfil no GitHub <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5m0-5-7 7m5 0v4H3V4h4"/></svg></a>
+    <div class="details">
+      <p class="profile-detail"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 6.5C13.5 10 8 14.5 8 14.5S2.5 10 2.5 6.5a5.5 5.5 0 1 1 11 0Z"/><circle cx="8" cy="6.5" r="1.8"/></svg> Esperantina, Piauí · Brasil</p>
+      <p class="profile-detail"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m1 6 7-4 7 4-7 4-7-4Zm3 2v4c2 2 6 2 8 0V8m3-2v5"/></svg> Universidade Federal do Piauí</p>
+      <p class="profile-detail"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m6 10 4-4M5 11l-1 1a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0m2 6a3 3 0 0 0 4 0l3-3a3 3 0 0 0-4-4l-1 1" transform="translate(.8 .4) scale(.9)"/></svg> <a href="https://jaisonvale.github.io/">jaisonvale.github.io</a></p>
+    </div>
+    <div class="side-section"><h2>Áreas de interesse</h2><ul class="topics"><li>Web</li><li>Mobile</li><li>Java</li><li>Inteligência artificial</li><li>Bancos de dados</li><li>Tecnologia educacional</li></ul></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <section class="view" id="visao-geral" aria-label="Visão geral">
+      <article class="readme">
+        <canvas id="matrixRain" aria-hidden="true"></canvas>
+        <div class="readme-header"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5A5 5 0 0 1 8 4.7a5 5 0 0 1 6.5-1.2v9A5 5 0 0 0 8 13.7a5 5 0 0 0-6.5-1.2ZM8 4.7v9"/></svg> <span>jaisonvale / README.md</span><span class="muted">Apresentação</span></div>
+        <div class="readme-body">
+          <h2>Olá, eu sou Jaison Vale!</h2>
+          <p>Desenvolvedor Full Stack com experiência em JavaScript, React, Node.js e Python. Apaixonado por criar soluções inovadoras e compartilhar conhecimento.</p>
+          <p>Desenvolvo projetos de aplicações web, aplicativos e soluções digitais, com interesse em inteligência artificial e tecnologia educacional.</p>
+          <h3>Tecnologias e ferramentas</h3>
+          <ul class="skills"><li>JavaScript</li><li>React.js</li><li>Node.js</li><li>Python</li><li>AWS</li><li>Docker</li><li>Git</li><li>SQL</li><li>Java</li><li>HTML</li><li>CSS</li><li>Kotlin</li></ul>
+          <h3>Formação acadêmica</h3>
+          <p>Licenciatura em Ciência da Computação pela Universidade Federal do Piauí e formação técnica em Informática pelo CEEP Leonardo das Dores.</p>
+          <button type="button" class="btn" id="matrixToggle" aria-pressed="false" hidden>Ativar efeito Matrix</button>
         </div>
-        <div class="profile-side">
-          <img class="profile-photo" src="profile.jpg" alt="Foto de perfil de Jaison Vale" width="210" height="210" fetchpriority="high">
-          <div class="code-panel" aria-hidden="true">
-          <div class="panel-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="filename">developer.js</span></div>
-          <pre><code><span class="kw">const</span> developer = {
-  <span class="prop">name</span>: <span class="str">"Jaison Vale"</span>,
-  <span class="prop">focus</span>: [
-    <span class="str">"Software"</span>,
-    <span class="str">"Mobile"</span>,
-    <span class="str">"Web"</span>
-  ],
-  <span class="prop">mission</span>: <span class="str">"Criar soluções"</span>
-};</code></pre>
-          </div>
-        </div>
-      </div>
-      <div class="wrap matrix-control"><button type="button" class="matrix-toggle" id="matrixToggle" aria-pressed="true" hidden>Pausar efeito Matrix</button></div>
+      </article>
+      <div class="section-head"><h2>Repositórios fixados</h2><a href="#repositorios">Ver todos</a></div>
+      <div class="repo-grid"><article class="repo-card pinned" ><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/epubia">epubia</a></h3><span class="public">Público</span></div><p>Leitura de livros digitais com recursos de inteligência artificial.</p><div class="repo-meta"><span class="language-dot"></span>Aplicativo · IA</div></article><article class="repo-card pinned" ><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/infocon">infocon</a></h3><span class="public">Público</span></div><p>Projeto para estudo e preparação para concursos públicos.</p><div class="repo-meta"><span class="language-dot"></span>Educação</div></article><article class="repo-card pinned" ><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/xadrez">xadrez</a></h3><span class="public">Público</span></div><p>Implementação de um jogo de xadrez e sua lógica de programação.</p><div class="repo-meta"><span class="language-dot"></span>Programação</div></article><article class="repo-card pinned" ><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/javaweb">javaweb</a></h3><span class="public">Público</span></div></article><article class="repo-card pinned" ><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/projeto_jsp">projeto_jsp</a></h3><span class="public">Público</span></div></article><article class="repo-card pinned" ><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/horario">horario</a></h3><span class="public">Público</span></div></article></div>
     </section>
-    <section class="content wrap" id="projetos" aria-labelledby="projects-title">
-      <div class="section-head">
-        <p class="eyebrow">Portfólio</p>
-        <h2 id="projects-title">Projetos em destaque</h2>
-        <p>Conheça alguns dos meus projetos públicos e explore seus repositórios.</p>
-      </div>
-      <div class="projects">
-        <article class="project">
-          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15"/></svg></div>
-          <p class="tag">Leitura digital · IA</p>
-          <h3>Epubia</h3>
-          <p>Aplicativo de leitura de livros digitais com recursos de inteligência artificial para auxiliar na compreensão do conteúdo.</p>
-          <a class="text-link" href="https://github.com/jaisonvale/epubia" aria-label="Ver repositório do Epubia">Ver projeto <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project">
-          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></div>
-          <p class="tag">Educação · Estudos</p>
-          <h3>Infocon</h3>
-          <p>Projeto voltado ao estudo e à preparação para concursos públicos.</p>
-          <a class="text-link" href="https://github.com/jaisonvale/infocon" aria-label="Ver repositório do Infocon">Ver projeto <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project">
-          <div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 17h10l-2-4V8l3-3-3-2-5 4-4 5 4 1-3 4Z"/></svg></div>
-          <p class="tag">Programação · Jogos</p>
-          <h3>Xadrez</h3>
-          <p>Projeto de implementação de um jogo de xadrez, explorando lógica de programação e desenvolvimento de interfaces.</p>
-          <a class="text-link" href="https://github.com/jaisonvale/xadrez" aria-label="Ver repositório do Xadrez">Ver projeto <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-      <div style="margin-top:28px"><a class="btn secondary" href="https://github.com/jaisonvale?tab=repositories">Todos os repositórios <span aria-hidden="true">↗</span></a></div>
+    <section class="view" id="repositorios" aria-labelledby="repo-heading">
+      <h2 id="repo-heading">Repositórios públicos</h2>
+      <div class="filter-wrap" id="repoFilter" hidden><label class="filter-box"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg><input id="repoSearch" type="search" placeholder="Encontrar um repositório…" aria-label="Encontrar um repositório"></label><button class="btn" type="button" id="repoSort" aria-label="Alterar ordenação">Ordenar: destaque</button></div>
+      <p class="muted" id="repoStatus" aria-live="polite">10 repositórios listados</p>
+      <div id="repoList"><article class="repo-card listed" data-name="epubia"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/epubia">epubia</a></h3><span class="public">Público</span></div><p>Leitura de livros digitais com recursos de inteligência artificial.</p><div class="repo-meta"><span class="language-dot"></span>Aplicativo · IA</div></article><article class="repo-card listed" data-name="infocon"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/infocon">infocon</a></h3><span class="public">Público</span></div><p>Projeto para estudo e preparação para concursos públicos.</p><div class="repo-meta"><span class="language-dot"></span>Educação</div></article><article class="repo-card listed" data-name="xadrez"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/xadrez">xadrez</a></h3><span class="public">Público</span></div><p>Implementação de um jogo de xadrez e sua lógica de programação.</p><div class="repo-meta"><span class="language-dot"></span>Programação</div></article><article class="repo-card listed" data-name="javaweb"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/javaweb">javaweb</a></h3><span class="public">Público</span></div></article><article class="repo-card listed" data-name="projeto_jsp"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/projeto_jsp">projeto_jsp</a></h3><span class="public">Público</span></div></article><article class="repo-card listed" data-name="horario"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/horario">horario</a></h3><span class="public">Público</span></div></article><article class="repo-card listed" data-name="meusite"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/meusite">meusite</a></h3><span class="public">Público</span></div><p>Versão anterior do portfólio pessoal.</p><div class="repo-meta"><span class="language-dot"></span>HTML</div></article><article class="repo-card listed" data-name="jaisonvale.github.io"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/jaisonvale.github.io">jaisonvale.github.io</a></h3><span class="public">Público</span></div><p>Código-fonte deste portfólio.</p><div class="repo-meta"><span class="language-dot"></span>HTML</div></article><article class="repo-card listed" data-name="login"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/login">login</a></h3><span class="public">Público</span></div></article><article class="repo-card listed" data-name="ebugia"><div class="repo-title"><span class="repo-symbol"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h8a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V2Zm0 9a2 2 0 0 1 2-2h8M6 4v3"/></svg></span><h3><a href="https://github.com/jaisonvale/ebugia">ebugia</a></h3><span class="public">Público</span></div></article></div>
+      <p id="repoEmpty" hidden class="muted">Nenhum repositório encontrado.</p>
+      <a href="https://github.com/jaisonvale?tab=repositories">Consultar repositórios no GitHub <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5m0-5-7 7m5 0v4H3V4h4"/></svg></a>
     </section>
-    <section class="content about" id="sobre" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div>
-          <p class="eyebrow">Sobre mim</p>
-          <h2 id="about-title">Tecnologia aplicada a ideias.</h2>
-          <p>Sou Jaison Vale, desenvolvedor Full Stack, com experiência em JavaScript, React, Node.js e Python. Meu portfólio reúne projetos de aplicativos, sistemas e soluções digitais, com interesse em aprendizado contínuo, inovação e compartilhamento de conhecimento.</p>
-        </div>
-        <div>
-          <h3>Áreas de interesse</h3>
-          <ul class="topics"><li>Desenvolvimento mobile</li><li>Desenvolvimento web</li><li>Java</li><li>Inteligência artificial</li><li>Bancos de dados</li><li>Tecnologia educacional</li></ul>
-        </div>
-      </div>
+    <section class="view" id="habilidades" aria-labelledby="skills-heading">
+      <article class="readme"><div class="readme-header"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m5 4-4 4 4 4m6-8 4 4-4 4M9 2 7 14"/></svg> Habilidades</div><div class="readme-body"><h2 id="skills-heading">Tecnologias e ferramentas</h2><p>Meu universo de desenvolvimento de software.</p><ul class="skills"><li>JavaScript</li><li>React.js</li><li>Node.js</li><li>Python</li><li>AWS</li><li>Docker</li><li>Git</li><li>SQL</li><li>Java</li><li>HTML</li><li>CSS</li><li>Kotlin</li></ul></div></article>
     </section>
-    <section class="content wrap" id="habilidades" aria-labelledby="skills-title">
-      <div class="section-head">
-        <p class="eyebrow">Tecnologias</p>
-        <h2 id="skills-title">Habilidades</h2>
-        <p>Linguagens, ferramentas e tecnologias presentes no meu universo de desenvolvimento.</p>
-      </div>
-      <ul class="skill-grid">
-        <li><span class="skill-symbol" aria-hidden="true">JS</span>JavaScript</li>
-        <li><span class="skill-symbol" aria-hidden="true">R</span>React.js</li>
-        <li><span class="skill-symbol" aria-hidden="true">N</span>Node.js</li>
-        <li><span class="skill-symbol" aria-hidden="true">PY</span>Python</li>
-        <li><span class="skill-symbol" aria-hidden="true">AWS</span>AWS</li>
-        <li><span class="skill-symbol" aria-hidden="true">DK</span>Docker</li>
-        <li><span class="skill-symbol" aria-hidden="true">GIT</span>Git</li>
-        <li><span class="skill-symbol" aria-hidden="true">SQL</span>SQL</li>
-        <li><span class="skill-symbol" aria-hidden="true">JAVA</span>Java</li>
-        <li><span class="skill-symbol" aria-hidden="true">HTML</span>HTML</li>
-        <li><span class="skill-symbol" aria-hidden="true">CSS</span>CSS</li>
-        <li><span class="skill-symbol" aria-hidden="true">KT</span>Kotlin</li>
-      </ul>
-    </section>
-    <section class="content about" id="formacao" aria-labelledby="education-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Trajetória acadêmica</p>
-          <h2 id="education-title">Formação</h2>
-        </div>
-        <div class="education-grid">
-          <article class="education-card">
-            <span class="education-period">2012 – 2014 · Formação técnica</span>
-            <h3>CEEP Leonardo das Dores</h3>
-            <p>Ensino Médio Técnico em Informática</p>
-          </article>
-          <article class="education-card">
-            <span class="education-period">2017 – 2021 · Graduação</span>
-            <h3>Universidade Federal do Piauí</h3>
-            <p>Licenciatura em Ciência da Computação</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="content wrap contact" aria-labelledby="contact-title">
-      <div>
-        <p class="eyebrow">Conecte-se</p>
-        <h2 id="contact-title">Vamos explorar novas ideias?</h2>
-        <p>Acompanhe meus projetos e atividades pelo GitHub.</p>
-      </div>
-      <a class="btn primary" href="https://github.com/jaisonvale">Acessar meu perfil <span aria-hidden="true">↗</span></a>
+    <section class="view" id="formacao" aria-labelledby="education-heading">
+      <article class="readme"><div class="readme-header"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m1 6 7-4 7 4-7 4-7-4Zm3 2v4c2 2 6 2 8 0V8m3-2v5"/></svg> Formação</div><div class="readme-body"><h2 id="education-heading">Trajetória acadêmica</h2><div class="education"><article class="education-item"><span class="period">2017 – 2021 · Graduação</span><h3>Universidade Federal do Piauí</h3><p>Licenciatura em Ciência da Computação</p></article><article class="education-item"><span class="period">2012 – 2014 · Formação técnica</span><h3>CEEP Leonardo das Dores</h3><p>Ensino Médio Técnico em Informática</p></article></div></div></article>
     </section>
   </main>
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© Jaison Vale · Portfólio do desenvolvedor</span>
-      <a href="#inicio">Voltar ao início ↑</a>
-    </div>
-  </footer>
-  <script>
+</div>
+<footer class="footer"><span>© Jaison Vale</span><span>Portfólio pessoal</span><a href="https://github.com/jaisonvale">GitHub</a><a href="https://github.com/jaisonvale/jaisonvale.github.io">Código-fonte</a></footer>
+<script>
+(() => {
+  const views = Array.from(document.querySelectorAll('.view'));
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  function selectView() {
+    const id = location.hash.slice(1);
+    const current = views.some(view => view.id === id) ? id : 'visao-geral';
+    views.forEach(view => { view.hidden = view.id !== current; });
+    tabs.forEach(tab => {
+      const active = tab.getAttribute('href') === '#' + current;
+      tab.classList.toggle('active', active);
+      if (active) tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+    });
+    window.dispatchEvent(new Event('resize'));
+  }
+  window.addEventListener('hashchange', selectView);
+  selectView();
+  const search = document.getElementById('repoSearch');
+  const list = document.getElementById('repoList');
+  const original = Array.from(list.children);
+  let sorted = false;
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    let count = 0;
+    original.forEach(card => { card.hidden = !card.textContent.toLowerCase().includes(query); if (!card.hidden) count++; });
+    document.getElementById('repoStatus').textContent = count + (count === 1 ? ' repositório encontrado' : ' repositórios encontrados');
+    document.getElementById('repoEmpty').hidden = count !== 0;
+  }
+  search.addEventListener('input', filter);
+  document.getElementById('repoSort').addEventListener('click', e => {
+    sorted = !sorted;
+    const ordered = sorted ? [...original].sort((a,b) => a.dataset.name.localeCompare(b.dataset.name)) : original;
+    ordered.forEach(card => list.appendChild(card));
+    e.currentTarget.textContent = sorted ? 'Ordenar: A–Z' : 'Ordenar: destaque';
+  });
+  document.getElementById('repoFilter').hidden = false;
+})();
+
     // Chuva Matrix adaptada do meusite: limita a taxa de quadros,
     // recalcula as colunas ao redimensionar e respeita preferências de movimento.
     (() => {
@@ -260,7 +155,7 @@
       const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ';
       const fontSize = 16;
       let width = 0, height = 0, drops = [], frame = 0, last = 0;
-      let enabled = !motion.matches;
+      let enabled = false;
       function resize() {
         const rect = canvas.getBoundingClientRect();
         width = rect.width; height = rect.height;
@@ -305,11 +200,12 @@
       button.addEventListener('click', () => { enabled = !enabled; sync(); });
       window.addEventListener('resize', resize);
       document.addEventListener('visibilitychange', sync);
-      const onMotion = () => { enabled = !motion.matches; sync(); };
+      const onMotion = () => { if (motion.matches) enabled = false; sync(); };
       if (motion.addEventListener) motion.addEventListener('change', onMotion);
       else motion.addListener(onMotion);
       sync();
     })();
-  </script>
+  
+</script>
 </body>
 </html>
