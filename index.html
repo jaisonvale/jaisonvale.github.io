@@ -27,7 +27,12 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}butto
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:6px 14px;color:var(--text);background:#21262d;border:1px solid #363b42;border-radius:6px;min-height:34px;font-weight:600;font-size:14px}.btn:hover{background:#30363d;text-decoration:none;border-color:#8b949e}.btn.block{width:100%}
 .profile-detail{display:flex;align-items:center;gap:9px;margin:10px 0;overflow-wrap:anywhere}.profile-detail svg{color:var(--muted)}.profile-detail a{color:var(--text)}.details{margin-top:20px}.side-section{margin-top:24px;padding-top:19px;border-top:1px solid var(--border)}.side-section h2{font-size:16px;margin-bottom:10px}.topics{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}.topics li{color:var(--link);background:#388bfd19;border-radius:20px;padding:3px 10px;font-size:12px}
 .content{min-width:0}.view{margin-bottom:28px}.readme{border:1px solid var(--border);border-radius:6px;overflow:hidden;position:relative}.readme-header{padding:13px 20px;font-size:12px;display:flex;gap:8px;align-items:center;position:relative;z-index:1;border-bottom:1px solid var(--border);background:var(--panel)}.readme-header .muted{margin-left:auto}.readme-body{padding:26px 30px;position:relative;z-index:1}.readme-body h2{font-size:27px;line-height:1.3;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:15px}.readme-body h3{font-size:20px;margin:25px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}.readme-body p{font-size:15px;line-height:1.7;margin-bottom:14px}.readme-body p:last-child{margin-bottom:0}.muted{color:var(--muted)}
-#matrixRain{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
+/* Chuva Matrix em toda a janela, abaixo do conteúdo. */
+#matrixRain{position:fixed;inset:0;width:100%;height:100%;opacity:.34;pointer-events:none;z-index:0}
+body>.topbar,body>.tabs-bar,body>.layout,body>.footer{position:relative;z-index:1}
+.readme,.repo-card.pinned{background:rgba(13,17,23,.90)}
+.sidebar,.view>.section-head,.view#repositorios,.footer{text-shadow:0 1px 4px #0d1117,0 0 8px #0d1117}
+@media(max-width:700px){#matrixRain{opacity:.25}}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 10px}.section-head h2{font-size:16px;margin:0}.section-head a{font-size:12px;color:var(--muted)}.section-head a:hover{color:var(--link)}
 .repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.repo-card{border:1px solid var(--border);border-radius:6px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:9px}.repo-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.repo-symbol{color:var(--muted);display:flex}.repo-title h3{font-size:14px;margin:0;overflow-wrap:anywhere}.public{font-size:11px;color:var(--muted);padding:0 7px;border:1px solid var(--border);border-radius:20px;white-space:nowrap}.repo-card p{color:var(--muted);font-size:13px;margin:0;line-height:1.55;flex:1}.repo-meta{font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center;margin-top:4px}.language-dot{width:10px;height:10px;border-radius:50%;background:#3fb950;display:inline-block}
 .listed{border:0;border-top:1px solid var(--border);border-radius:0;padding:20px 0}.listed .repo-title h3{font-size:20px}.listed p{font-size:14px}.filter-wrap{display:flex;gap:10px;align-items:center;margin:0 0 18px}.filter-box{display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--border);border-radius:6px;min-width:0;flex:1;padding:5px 12px;color:var(--muted)}.filter-box:focus-within{border-color:var(--link)}.filter-box input{width:100%;min-width:0;color:var(--text);background:none;border:0;outline:0;padding:3px 0}.filter-box input:focus-visible{outline:0}
@@ -40,6 +45,7 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}butto
 </style>
 </head>
 <body>
+<canvas id="matrixRain" aria-hidden="true"></canvas>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topbar">
   <a class="brand" href="#visao-geral"><span class="brand-mark" aria-hidden="true">JV</span><span>jaisonvale</span></a>
@@ -72,7 +78,6 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}butto
   <main class="content" id="conteudo">
     <section class="view" id="visao-geral" aria-label="Visão geral">
       <article class="readme">
-        <canvas id="matrixRain" aria-hidden="true"></canvas>
         <div class="readme-header"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5A5 5 0 0 1 8 4.7a5 5 0 0 1 6.5-1.2v9A5 5 0 0 0 8 13.7a5 5 0 0 0-6.5-1.2ZM8 4.7v9"/></svg> <span>jaisonvale / README.md</span><span class="muted">Apresentação</span></div>
         <div class="readme-body">
           <h2>Olá, eu sou Jaison Vale!</h2>
@@ -82,7 +87,7 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}butto
           <ul class="skills"><li>JavaScript</li><li>React.js</li><li>Node.js</li><li>Python</li><li>AWS</li><li>Docker</li><li>Git</li><li>SQL</li><li>Java</li><li>HTML</li><li>CSS</li><li>Kotlin</li></ul>
           <h3>Formação acadêmica</h3>
           <p>Licenciatura em Ciência da Computação pela Universidade Federal do Piauí e formação técnica em Informática pelo CEEP Leonardo das Dores.</p>
-          <button type="button" class="btn" id="matrixToggle" aria-pressed="false" hidden>Ativar efeito Matrix</button>
+          <button type="button" class="btn" id="matrixToggle" aria-pressed="true" hidden>Pausar efeito Matrix</button>
         </div>
       </article>
       <div class="section-head"><h2>Repositórios fixados</h2><a href="#repositorios">Ver todos</a></div>
@@ -152,31 +157,32 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}butto
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ';
+      const chars = '010101アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
       const fontSize = 16;
       let width = 0, height = 0, drops = [], frame = 0, last = 0;
-      let enabled = false;
+      let enabled = !motion.matches;
       function resize() {
         const rect = canvas.getBoundingClientRect();
-        width = rect.width; height = rect.height;
-        if (!width || !height) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!rect.width || !rect.height) return;
+        if (width === rect.width && height === rect.height && canvas.width === Math.round(rect.width * dpr) && canvas.height === Math.round(rect.height * dpr)) return;
+        width = rect.width; height = rect.height;
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drops = Array.from({length: Math.ceil(width / fontSize)}, () => -Math.random() * 55);
+        drops = Array.from({length: Math.ceil(width / fontSize)}, () => Math.random() * (height / fontSize + 25) - 25);
       }
       function draw(now) {
         frame = 0;
         if (!enabled || motion.matches || document.hidden) return;
-        if (now - last >= 65) {
+        if (now - last >= 50) {
           last = now;
-          ctx.fillStyle = 'rgba(12,18,32,.13)';
+          ctx.fillStyle = 'rgba(13,17,23,.12)';
           ctx.fillRect(0,0,width,height);
           ctx.font = fontSize + 'px monospace';
           for (let i=0;i<drops.length;i++) {
             const char = chars[Math.floor(Math.random()*chars.length)];
-            ctx.fillStyle = Math.random() > .97 ? '#e1fff5' : '#5eead4';
+            ctx.fillStyle = Math.random() > .96 ? '#d4ffe0' : '#00e84b';
             ctx.fillText(char, i*fontSize, drops[i]*fontSize);
             drops[i]++;
             if (drops[i]*fontSize > height && Math.random() > .95) drops[i] = 0;
@@ -200,7 +206,7 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}butto
       button.addEventListener('click', () => { enabled = !enabled; sync(); });
       window.addEventListener('resize', resize);
       document.addEventListener('visibilitychange', sync);
-      const onMotion = () => { if (motion.matches) enabled = false; sync(); };
+      const onMotion = () => { enabled = !motion.matches; sync(); };
       if (motion.addEventListener) motion.addEventListener('change', onMotion);
       else motion.addListener(onMotion);
       sync();
