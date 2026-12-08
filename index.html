@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Portfólio de Jaison Vale, desenvolvedor de software. Conheça projetos de aplicativos, desenvolvimento web e tecnologia.">
+  <meta name="description" content="Jaison Vale, desenvolvedor Full Stack em Esperantina, Piauí. Conheça meus projetos, habilidades em programação e formação em Ciência da Computação.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jaison Vale | Desenvolvedor de software">
+  <meta property="og:title" content="Jaison Vale | Desenvolvedor Full Stack">
   <meta property="og:description" content="Conheça meus projetos de software, aplicativos e desenvolvimento web.">
-  <title>Jaison Vale | Desenvolvedor de software</title>
+  <title>Jaison Vale | Desenvolvedor Full Stack</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101827'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='27' fill='%235eead4'%3EJV%3C/text%3E%3C/svg%3E">
   <style>
     :root{color-scheme:dark;--bg:#0c1220;--surface:#131d2e;--line:#29384d;--text:#f1f5f9;--muted:#aab9ce;--accent:#5eead4;--width:1120px}
@@ -74,6 +74,32 @@
     @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:34px;padding-block:64px;min-height:auto}.code-panel{max-width:560px}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{grid-template-columns:1fr;gap:18px}}
     @media(max-width:540px){.wrap{width:calc(100% - 32px)}nav{flex-wrap:wrap;gap:8px;padding-block:12px}.nav-links{gap:18px}.nav-links a{font-size:13px}.hero-inner{padding-block:46px}.projects{grid-template-columns:1fr}section.content{padding-block:52px}.project{padding:22px}.btn{padding-inline:15px}pre{padding:20px 16px}html{scroll-padding-top:128px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+    /* Integração do perfil e da identidade visual do repositório meusite */
+    .hero-inner{position:relative;z-index:1;grid-template-columns:1.35fr .85fr}
+    .hero{background:radial-gradient(ellipse at 85% 20%,#153b43 0%,transparent 58%),#0c1220}
+    #matrixRain{position:absolute;inset:0;width:100%;height:100%;opacity:.24;pointer-events:none;z-index:0}
+    .hero-copy{min-width:0}
+    .profile-location{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin:-10px 0 24px}
+    .profile-location svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.7}
+    .profile-side{display:grid;justify-items:center;gap:20px;min-width:0}
+    .profile-photo{width:clamp(145px,18vw,210px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--accent);box-shadow:0 0 0 8px #5eead418,0 16px 48px #0006;background:#162131}
+    .profile-side .code-panel{width:100%;background:#101928ed}
+    .profile-side pre{padding:18px 22px;line-height:1.65}
+    .matrix-control{display:flex;justify-content:flex-end;position:relative;z-index:2;padding-bottom:14px}
+    .matrix-toggle{background:#132233;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer}
+    .matrix-toggle:hover{color:var(--accent);border-color:var(--accent)}
+    .matrix-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+    .skill-grid li{display:flex;align-items:center;gap:12px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:17px 14px;font-weight:650;font-size:14px}
+    .skill-symbol{display:grid;place-items:center;flex:none;width:38px;height:38px;background:#1b353e;color:var(--accent);border-radius:8px;font:700 12px ui-monospace,monospace}
+    .education-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .education-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:26px}
+    .education-card h3{font-size:20px;line-height:1.35;margin:10px 0}
+    .education-card p{margin-bottom:0;color:var(--muted)}
+    .education-period{display:block;color:var(--accent);font-size:13px;font-weight:700}
+    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:32px}.profile-side{justify-items:start;max-width:560px}.skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:540px){.hero-copy{order:1}.profile-side{justify-items:center}.profile-side .code-panel{display:none}.profile-photo{width:145px}.hero-inner{gap:26px}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.skill-grid li{padding:12px 10px;gap:8px}.skill-symbol{width:32px;height:32px}.education-grid{grid-template-columns:1fr}.nav-links{gap:12px}}
+    @media(prefers-reduced-motion:reduce){#matrixRain{display:none}}
   </style>
 </head>
 <body>
@@ -84,23 +110,29 @@
       <div class="nav-links">
         <a href="#projetos">Projetos</a>
         <a href="#sobre">Sobre</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#formacao">Formação</a>
         <a href="https://github.com/jaisonvale">GitHub</a>
       </div>
     </nav>
   </header>
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <canvas id="matrixRain" aria-hidden="true"></canvas>
       <div class="wrap hero-inner">
-        <div>
-          <p class="eyebrow">Desenvolvimento de software</p>
+        <div class="hero-copy">
+          <p class="eyebrow">Desenvolvedor Full Stack</p>
           <h1 id="hero-title">Jaison <span>Vale.</span></h1>
-          <p class="lead">Transformando ideias em soluções digitais. Explore meus projetos de tecnologia, aplicativos e desenvolvimento web.</p>
+          <p class="lead">Desenvolvimento web, aplicativos e soluções digitais. Apaixonado por criar soluções inovadoras e compartilhar conhecimento.</p>
+          <p class="profile-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Esperantina, Piauí · Brasil</p>
           <div class="actions">
             <a class="btn primary" href="#projetos">Conhecer projetos <span aria-hidden="true">↓</span></a>
             <a class="btn secondary" href="https://github.com/jaisonvale">Meu GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="code-panel" aria-hidden="true">
+        <div class="profile-side">
+          <img class="profile-photo" src="profile.jpg" alt="Foto de perfil de Jaison Vale" width="210" height="210" fetchpriority="high">
+          <div class="code-panel" aria-hidden="true">
           <div class="panel-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="filename">developer.js</span></div>
           <pre><code><span class="kw">const</span> developer = {
   <span class="prop">name</span>: <span class="str">"Jaison Vale"</span>,
@@ -111,8 +143,10 @@
   ],
   <span class="prop">mission</span>: <span class="str">"Criar soluções"</span>
 };</code></pre>
+          </div>
         </div>
       </div>
+      <div class="wrap matrix-control"><button type="button" class="matrix-toggle" id="matrixToggle" aria-pressed="true" hidden>Pausar efeito Matrix</button></div>
     </section>
     <section class="content wrap" id="projetos" aria-labelledby="projects-title">
       <div class="section-head">
@@ -150,11 +184,52 @@
         <div>
           <p class="eyebrow">Sobre mim</p>
           <h2 id="about-title">Tecnologia aplicada a ideias.</h2>
-          <p>Sou Jaison Vale, desenvolvedor de software. Meu portfólio reúne projetos de aplicativos, sistemas e soluções digitais, com interesse em aprendizado contínuo e inovação.</p>
+          <p>Sou Jaison Vale, desenvolvedor Full Stack, com experiência em JavaScript, React, Node.js e Python. Meu portfólio reúne projetos de aplicativos, sistemas e soluções digitais, com interesse em aprendizado contínuo, inovação e compartilhamento de conhecimento.</p>
         </div>
         <div>
           <h3>Áreas de interesse</h3>
           <ul class="topics"><li>Desenvolvimento mobile</li><li>Desenvolvimento web</li><li>Java</li><li>Inteligência artificial</li><li>Bancos de dados</li><li>Tecnologia educacional</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="content wrap" id="habilidades" aria-labelledby="skills-title">
+      <div class="section-head">
+        <p class="eyebrow">Tecnologias</p>
+        <h2 id="skills-title">Habilidades</h2>
+        <p>Linguagens, ferramentas e tecnologias presentes no meu universo de desenvolvimento.</p>
+      </div>
+      <ul class="skill-grid">
+        <li><span class="skill-symbol" aria-hidden="true">JS</span>JavaScript</li>
+        <li><span class="skill-symbol" aria-hidden="true">R</span>React.js</li>
+        <li><span class="skill-symbol" aria-hidden="true">N</span>Node.js</li>
+        <li><span class="skill-symbol" aria-hidden="true">PY</span>Python</li>
+        <li><span class="skill-symbol" aria-hidden="true">AWS</span>AWS</li>
+        <li><span class="skill-symbol" aria-hidden="true">DK</span>Docker</li>
+        <li><span class="skill-symbol" aria-hidden="true">GIT</span>Git</li>
+        <li><span class="skill-symbol" aria-hidden="true">SQL</span>SQL</li>
+        <li><span class="skill-symbol" aria-hidden="true">JAVA</span>Java</li>
+        <li><span class="skill-symbol" aria-hidden="true">HTML</span>HTML</li>
+        <li><span class="skill-symbol" aria-hidden="true">CSS</span>CSS</li>
+        <li><span class="skill-symbol" aria-hidden="true">KT</span>Kotlin</li>
+      </ul>
+    </section>
+    <section class="content about" id="formacao" aria-labelledby="education-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Trajetória acadêmica</p>
+          <h2 id="education-title">Formação</h2>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <span class="education-period">2012 – 2014 · Formação técnica</span>
+            <h3>CEEP Leonardo das Dores</h3>
+            <p>Ensino Médio Técnico em Informática</p>
+          </article>
+          <article class="education-card">
+            <span class="education-period">2017 – 2021 · Graduação</span>
+            <h3>Universidade Federal do Piauí</h3>
+            <p>Licenciatura em Ciência da Computação</p>
+          </article>
         </div>
       </div>
     </section>
@@ -173,5 +248,68 @@
       <a href="#inicio">Voltar ao início ↑</a>
     </div>
   </footer>
+  <script>
+    // Chuva Matrix adaptada do meusite: limita a taxa de quadros,
+    // recalcula as colunas ao redimensionar e respeita preferências de movimento.
+    (() => {
+      const canvas = document.getElementById('matrixRain');
+      const button = document.getElementById('matrixToggle');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ';
+      const fontSize = 16;
+      let width = 0, height = 0, drops = [], frame = 0, last = 0;
+      let enabled = !motion.matches;
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width; height = rect.height;
+        if (!width || !height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drops = Array.from({length: Math.ceil(width / fontSize)}, () => -Math.random() * 55);
+      }
+      function draw(now) {
+        frame = 0;
+        if (!enabled || motion.matches || document.hidden) return;
+        if (now - last >= 65) {
+          last = now;
+          ctx.fillStyle = 'rgba(12,18,32,.13)';
+          ctx.fillRect(0,0,width,height);
+          ctx.font = fontSize + 'px monospace';
+          for (let i=0;i<drops.length;i++) {
+            const char = chars[Math.floor(Math.random()*chars.length)];
+            ctx.fillStyle = Math.random() > .97 ? '#e1fff5' : '#5eead4';
+            ctx.fillText(char, i*fontSize, drops[i]*fontSize);
+            drops[i]++;
+            if (drops[i]*fontSize > height && Math.random() > .95) drops[i] = 0;
+          }
+        }
+        frame = requestAnimationFrame(draw);
+      }
+      function sync() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        button.hidden = motion.matches;
+        button.setAttribute('aria-pressed', String(enabled && !motion.matches));
+        button.textContent = enabled ? 'Pausar efeito Matrix' : 'Ativar efeito Matrix';
+        if (enabled && !motion.matches && !document.hidden) {
+          resize();
+          frame = requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0,0,width,height);
+        }
+      }
+      button.addEventListener('click', () => { enabled = !enabled; sync(); });
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', sync);
+      const onMotion = () => { enabled = !motion.matches; sync(); };
+      if (motion.addEventListener) motion.addEventListener('change', onMotion);
+      else motion.addListener(onMotion);
+      sync();
+    })();
+  </script>
 </body>
 </html>
